@@ -115,10 +115,10 @@ def generate_stream_response(messages, temperature, top_p, max_tokens, mode="dyn
                 lora_manager.switch_lora("general")  # 切换到 general，不使用领域特定 LoRA
         else:
             # Dynamic 模式：根据用户 query 选择合适的 LoRA
-            if domain_classifier is not None and lora_manager is not None:
-                user_text = _extract_last_user_content(messages)
-                domain = domain_classifier.predict(user_text)
-                lora_manager.switch_lora(domain)
+        if domain_classifier is not None and lora_manager is not None:
+            user_text = _extract_last_user_content(messages)
+            domain = domain_classifier.predict(user_text)
+            lora_manager.switch_lora(domain)
         
         yield json.dumps({
             "domain": domain, 
@@ -188,10 +188,10 @@ async def chat_completions(request: ChatRequest):
                     lora_manager.switch_lora("general")  # 切换到 general，不使用领域特定 LoRA
             else:
                 # Dynamic 模式：根据 query 切换 LoRA，再生成
-                if domain_classifier is not None and lora_manager is not None:
-                    user_text = _extract_last_user_content(request.messages)
-                    domain = domain_classifier.predict(user_text)
-                    lora_manager.switch_lora(domain)
+            if domain_classifier is not None and lora_manager is not None:
+                user_text = _extract_last_user_content(request.messages)
+                domain = domain_classifier.predict(user_text)
+                lora_manager.switch_lora(domain)
 
             new_prompt = tokenizer.apply_chat_template(
                 request.messages,
